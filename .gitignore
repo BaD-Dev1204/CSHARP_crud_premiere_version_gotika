@@ -1,0 +1,50 @@
+# Build Folders
+bin/
+obj/
+*/bin/
+*/obj/
+
+# Visual Studio specific
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.cache
+*.lastbuildstate
+
+# Compiled files
+*.exe
+*.dll
+*.pdb
+*.mdb
+
+# Temporary files
+*.log
+*.tmp
+*.temp
+
+# Resx / Designer / auto-generated resources
+*.Designer.cs
+*.resources
+*.resx
+
+# App/Project config
+*.exe.config
+
+# Ignore NuGet packages if any
+*.nupkg
+packages/
+
+# Ignore tool-specific or local files
+*.vsix
+*.DotSettings.user
+*.dbmdl
+*.dbschema
+*.bak
+*.backup
+
+# Optional: ignore ReSharper, Rider or other IDE caches
+_ReSharper*/
+.idea/
+*.sln.iml

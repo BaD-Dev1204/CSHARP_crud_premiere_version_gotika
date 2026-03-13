@@ -1,0 +1,131 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{1A82FB93-45C0-4145-8013-A255B8137D40}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>MonProjetGotika</RootNamespace>
+    <AssemblyName>MonProjetGotika</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="MySql.Data">
+      <HintPath>..\mysql-connector-net-8.0.31-noinstall\v4.8\MySql.Data.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="CRUD\CRUD_Commande.cs" />
+    <Compile Include="Models\Commande.cs" />
+    <Compile Include="Models\DetailsCommande.cs" />
+    <Compile Include="Models\Produit.cs" />
+    <Compile Include="Tools\Connection\DatabaseConnection.cs" />
+    <Compile Include="Models\Membre.cs" />
+    <Compile Include="Tools\Session\Session.cs" />
+    <Compile Include="Vues\Shared\UserControl_GestionCommande.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Vues\Shared\UserControl_GestionCommande.Designer.cs">
+      <DependentUpon>UserControl_GestionCommande.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Vues\Shared\UserControl_GestionMembres.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Vues\Shared\UserControl_GestionMembres.Designer.cs">
+      <DependentUpon>UserControl_GestionMembres.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Vues\Login\Form_Connexion.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Vues\Login\Form_Connexion.Designer.cs">
+      <DependentUpon>Form_Connexion.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Vues\Main\Form_Traitement_Control.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Vues\Main\Form_Traitement_Control.Designer.cs">
+      <DependentUpon>Form_Traitement_Control.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Vues\Shared\UserControl_Profil.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Vues\Shared\UserControl_Profil.Designer.cs">
+      <DependentUpon>UserControl_Profil.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="CRUD\CRUD_Membre.cs" />
+    <EmbeddedResource Include="Vues\Shared\UserControl_GestionCommande.resx">
+      <DependentUpon>UserControl_GestionCommande.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Vues\Shared\UserControl_GestionMembres.resx">
+      <DependentUpon>UserControl_GestionMembres.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Vues\Login\Form_Connexion.resx">
+      <DependentUpon>Form_Connexion.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Vues\Main\Form_Traitement_Control.resx">
+      <DependentUpon>Form_Traitement_Control.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Vues\Shared\UserControl_Profil.resx">
+      <DependentUpon>UserControl_Profil.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
